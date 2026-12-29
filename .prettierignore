@@ -2,6 +2,7 @@ node_modules
 .next
 out
 build
+output
 coverage
 next-env.d.ts
 package-lock.json
