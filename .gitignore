@@ -48,6 +48,9 @@ yarn-error.log*
 *.sqlite3-wal
 *.sqlite3-shm
 
+# generated Prisma Client
+/src/generated/prisma/
+
 # vercel
 .vercel
 

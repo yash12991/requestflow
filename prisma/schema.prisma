@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  CREATOR
+  REVIEWER
+}
+
+enum RequestStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum RequestCategory {
+  IT_EQUIPMENT
+  SOFTWARE_ACCESS
+  LEAVE
+  REIMBURSEMENT
+  WORK_FROM_HOME
+  TRAINING
+  OFFICE_EQUIPMENT
+  OTHER
+}
+
+model User {
+  id               String    @id @default(cuid())
+  name             String
+  email            String    @unique
+  passwordHash     String
+  role             Role      @default(CREATOR)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  createdRequests  Request[] @relation("CreatedRequests")
+  reviewedRequests Request[] @relation("ReviewedRequests")
+  sessions         Session[]
+}
+
+model Request {
+  id          String           @id @default(cuid())
+  title       String
+  description String
+  category    RequestCategory?
+  status      RequestStatus    @default(DRAFT)
+
+  createdBy String
+  creator   User   @relation("CreatedRequests", fields: [createdBy], references: [id], onDelete: Restrict)
+
+  reviewedBy String?
+  reviewer   User?     @relation("ReviewedRequests", fields: [reviewedBy], references: [id], onDelete: Restrict)
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdBy, status])
+  @@index([status, createdAt])
+  @@index([reviewedBy])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
