@@ -35,6 +35,9 @@ const demoUsers = [
 ];
 
 async function main() {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Demo seeding is disabled in production");
+  }
   const password = process.env.DEMO_PASSWORD;
 
   if (!password) {

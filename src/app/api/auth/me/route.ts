@@ -1,10 +1,10 @@
+import { connection } from "next/server";
 import { successResponse, errorResponse } from "@/lib/api-response";
 
 import { requireAuth } from "@/lib/auth/guard";
 
-export const runtime = "nodejs";
-
 export async function GET() {
+  await connection();
   try {
     const user = await requireAuth();
 

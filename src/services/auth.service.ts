@@ -19,31 +19,17 @@ import {
 
 import type { LoginInput } from "@/lib/validations/auth";
 
+const DUMMY_PASSWORD_HASH =
+  "$2b$12$IVkS6ijGKIJId7PyhIperOEJVE5s/jGBbB9m4670LXgrVkSLtYrwK";
+
 export async function login(input: LoginInput) {
-const user = await findUserByEmail(input.email);
+  const user = await findUserByEmail(input.email);
 
-const passwordHash =
-  user?.passwordHash ?? DUMMY_PASSWORD_HASH;
+  const passwordHash = user?.passwordHash ?? DUMMY_PASSWORD_HASH;
 
-const isPasswordValid = await verifyPassword(
-  input.password,
-  passwordHash,
-);
+  const isPasswordValid = await verifyPassword(input.password, passwordHash);
 
-if (!user || !isPasswordValid) {
-  throw new AppError(
-    "Invalid email or password",
-    401,
-    "INVALID_CREDENTIALS",
-  );
-}
-
-  const isPasswordValid = await verifyPassword(
-    input.password,
-    user.passwordHash,
-  );
-
-  if (!isPasswordValid) {
+  if (!user || !isPasswordValid) {
     throw new AppError("Invalid email or password", 401, "INVALID_CREDENTIALS");
   }
 

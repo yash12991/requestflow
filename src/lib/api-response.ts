@@ -10,11 +10,11 @@ export function successResponse<T>(data: T, status = 200) {
       data,
     },
     {
-  status,
-  headers: {
-    "Cache-Control": "no-store",
-  },
-},
+      status,
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    },
   );
 }
 
@@ -29,11 +29,11 @@ export function errorResponse(error: unknown) {
         },
       },
       {
-  status,
-  headers: {
-    "Cache-Control": "no-store",
-  },
-},
+        status: error.statusCode,
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      },
     );
   }
 
@@ -50,16 +50,16 @@ export function errorResponse(error: unknown) {
           })),
         },
       },
-     {
-  status,
-  headers: {
-    "Cache-Control": "no-store",
-  },
-},
+      {
+        status: 400,
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      },
     );
   }
 
-  console.error("Unexpected API error:", error);
+  console.error("Unexpected API error");
 
   return NextResponse.json(
     {
@@ -69,11 +69,11 @@ export function errorResponse(error: unknown) {
         message: "Something went wrong",
       },
     },
-   {
-  status,
-  headers: {
-    "Cache-Control": "no-store",
-  },
-},
+    {
+      status: 500,
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    },
   );
 }
