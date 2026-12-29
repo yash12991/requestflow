@@ -11,16 +11,11 @@ export async function requireAuth(): Promise<AuthenticatedUser> {
   const token = await getSessionCookie();
 
   if (!token) {
-    throw new AppError(
-      "Authentication required",
-      401,
-      "UNAUTHENTICATED",
-    );
+    throw new AppError("Authentication required", 401, "UNAUTHENTICATED");
   }
 
   return getAuthenticatedUser(token);
 }
-
 
 export function requireRole(
   user: AuthenticatedUser,

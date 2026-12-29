@@ -1,9 +1,6 @@
-import {
-  successResponse,
-  errorResponse,
-} from "@/lib/api-response";
+import { successResponse, errorResponse } from "@/lib/api-response";
 
-import { requireAuth } from "@/lib/auth/guards";
+import { requireAuth } from "@/lib/auth/guard";
 
 export const runtime = "nodejs";
 

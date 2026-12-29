@@ -3,16 +3,18 @@ import { ZodError } from "zod";
 
 import { AppError } from "@/lib/errors";
 
-export function successResponse<T>(
-  data: T,
-  status = 200,
-) {
+export function successResponse<T>(data: T, status = 200) {
   return NextResponse.json(
     {
       success: true,
       data,
     },
-    { status },
+    {
+  status,
+  headers: {
+    "Cache-Control": "no-store",
+  },
+},
   );
 }
 
@@ -26,7 +28,12 @@ export function errorResponse(error: unknown) {
           message: error.message,
         },
       },
-      { status: error.statusCode },
+      {
+  status,
+  headers: {
+    "Cache-Control": "no-store",
+  },
+},
     );
   }
 
@@ -43,7 +50,12 @@ export function errorResponse(error: unknown) {
           })),
         },
       },
-      { status: 400 },
+     {
+  status,
+  headers: {
+    "Cache-Control": "no-store",
+  },
+},
     );
   }
 
@@ -57,6 +69,11 @@ export function errorResponse(error: unknown) {
         message: "Something went wrong",
       },
     },
-    { status: 500 },
+   {
+  status,
+  headers: {
+    "Cache-Control": "no-store",
+  },
+},
   );
 }

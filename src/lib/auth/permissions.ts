@@ -8,10 +8,6 @@ export function requireOwnership(
   ownerId: string,
 ): void {
   if (user.id !== ownerId) {
-    throw new AppError(
-      "Request not found",
-      404,
-      "REQUEST_NOT_FOUND",
-    );
+    throw new AppError("Request not found", 404, "REQUEST_NOT_FOUND");
   }
 }

@@ -8,9 +8,7 @@ type CreateSessionInput = {
   expiresAt: Date;
 };
 
-export async function createSession(
-  input: CreateSessionInput
-) {
+export async function createSession(input: CreateSessionInput) {
   return prisma.session.create({
     data: input,
     select: {
@@ -20,10 +18,7 @@ export async function createSession(
   });
 }
 
-
-export async function findValidSession(
-  tokenHash: string
-) {
+export async function findValidSession(tokenHash: string) {
   return prisma.session.findUnique({
     where: {
       tokenHash,
@@ -46,17 +41,13 @@ export async function findValidSession(
   });
 }
 
-
-export async function deleteSession(
-  tokenHash: string
-) {
+export async function deleteSession(tokenHash: string) {
   return prisma.session.deleteMany({
     where: {
       tokenHash,
     },
   });
 }
-
 
 export async function deleteExpiredSessions() {
   return prisma.session.deleteMany({
@@ -67,5 +58,3 @@ export async function deleteExpiredSessions() {
     },
   });
 }
-
-

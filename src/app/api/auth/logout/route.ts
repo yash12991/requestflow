@@ -1,12 +1,6 @@
-import {
-  successResponse,
-  errorResponse,
-} from "@/lib/api-response";
+import { successResponse, errorResponse } from "@/lib/api-response";
 
-import {
-  getSessionCookie,
-  clearSessionCookie,
-} from "@/lib/auth/cookies";
+import { getSessionCookie, clearSessionCookie } from "@/lib/auth/cookies";
 
 import { logout } from "@/services/auth.service";
 

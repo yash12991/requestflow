@@ -1,27 +1,31 @@
+import { successResponse, errorResponse } from "@/lib/api-response";
 import {
-  successResponse,
-  errorResponse,
-} from "@/lib/api-response";
-
+  checkLoginRateLimit,
+  resetLoginRateLimit,
+} from "@/lib/auth/rate-limit";
 import { parseJsonBody } from "@/lib/request";
 import { loginSchema } from "@/lib/validations/auth";
 import { login } from "@/services/auth.service";
 import { setSessionCookie } from "@/lib/auth/cookies";
 
+import { requireSameOrigin } from "@/lib/auth/csrf";
+
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export async function POST(request: Request)  {
   try {
+    requireSameOrigin(request);
     const body = await parseJsonBody(request);
 
-    const input = loginSchema.parse(body);
+   const input = loginSchema.parse(body);
 
-    const result = await login(input);
+checkLoginRateLimit(input.email);
 
-    await setSessionCookie(
-      result.token,
-      result.expiresAt,
-    );
+const result = await login(input);
+
+resetLoginRateLimit(input.email);
+
+    await setSessionCookie(result.token, result.expiresAt);
 
     return successResponse({
       user: result.user,
