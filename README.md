@@ -2,6 +2,18 @@
 
 RequestFlow is a local internal request and approval application. Employees create and submit requests; reviewers approve or reject submitted work. Creators can cancel eligible requests and can only access their own records. This is a self-contained hiring assignment, not a claim of production readiness.
 
+## Demo login
+
+After completing the [local setup](#local-setup) and running the seed command, use any of these accounts:
+
+| Role     | Email                   | Password          |
+| -------- | ----------------------- | ----------------- |
+| Creator  | `employee@example.com`  | `RequestFlow@123` |
+| Creator  | `employee2@example.com` | `RequestFlow@123` |
+| Reviewer | `manager@example.com`   | `RequestFlow@123` |
+
+These are **public demo credentials for local evaluation only**. Never use this password for a real account. The seed creates missing accounts and does not reset existing users' passwords.
+
 ## Features
 
 - Separate creator and reviewer workspaces, protected on the server.
@@ -61,7 +73,7 @@ npm ci
 cp .env.example .env
 ```
 
-Edit `.env`: keep `DATABASE_URL="file:./dev.db"`, set `APP_ORIGIN` to the exact browser origin (default `http://localhost:3000`, without a trailing slash), and set `DEMO_PASSWORD="RequestFlow@123"` for local evaluation. Do not commit `.env`.
+The example config sets `DATABASE_URL="file:./dev.db"`, `APP_ORIGIN="http://localhost:3000"`, and the public local demo password. If you use a different address, set `APP_ORIGIN` to the exact browser origin without a trailing slash. Do not commit `.env`.
 
 ```bash
 npx prisma generate
@@ -72,13 +84,7 @@ npm run dev
 
 Open `http://localhost:3000`. Seed is disabled when `NODE_ENV=production`; it creates missing demo users with independently salted hashes and does not overwrite existing users. If an existing demo user has a different password, the seed intentionally leaves it unchanged.
 
-| Local demo   | Email                 | Role     |
-| ------------ | --------------------- | -------- |
-| Employee One | employee@example.com  | CREATOR  |
-| Employee Two | employee2@example.com | CREATOR  |
-| Manager      | manager@example.com   | REVIEWER |
-
-The local demonstration password is `RequestFlow@123` only if it was supplied via `DEMO_PASSWORD` when these users were first created. These credentials are for local evaluation only.
+The [demo login table](#demo-login) lists the accounts created by the seed.
 
 ## API
 
