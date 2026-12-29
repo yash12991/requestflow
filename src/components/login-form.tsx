@@ -82,13 +82,20 @@ export function LoginForm() {
             )}
             <Button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
           </form>
-          {process.env.NODE_ENV !== "production" && (
-            <div className="demo">
-              <strong>Local demo accounts</strong>
-              <p>employee@example.com · manager@example.com</p>
-              <p>Use the demo password configured during setup.</p>
-            </div>
-          )}
+          <div className="demo">
+            <strong>Developer note — Demo credentials</strong>
+            <p>
+              <strong>Creator:</strong> <code>employee@example.com</code> /{" "}
+              <code>employee2@example.com</code>
+            </p>
+            <p>
+              <strong>Reviewer:</strong> <code>manager@example.com</code>
+            </p>
+            <p>
+              <strong>Password:</strong> <code>RequestFlow@123</code>
+            </p>
+            <p>Public evaluation accounts only — not for real data.</p>
+          </div>
         </div>
         <p className="login-footer">Internal requests, handled clearly.</p>
       </section>
